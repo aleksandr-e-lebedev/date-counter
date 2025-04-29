@@ -24,7 +24,8 @@ function DateCounter() {
   }
 
   function reset() {
-    return;
+    setStep(1);
+    setCount(0);
   }
 
   return (
