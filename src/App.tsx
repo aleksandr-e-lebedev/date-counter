@@ -19,8 +19,8 @@ function DateCounter() {
     setCount(count - step);
   }
 
-  function defineCount() {
-    return;
+  function defineCount(e: React.ChangeEvent<HTMLInputElement>) {
+    setCount(Number(e.target.value));
   }
 
   function reset() {
