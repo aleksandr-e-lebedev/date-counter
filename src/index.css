@@ -35,6 +35,28 @@ body {
   text-align: center;
 }
 
+/* DateCounter Styles */
+
+.counter {
+  padding: 3.2rem 6.4rem;
+
+  display: grid;
+  row-gap: 1.2rem;
+  justify-items: center;
+
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.counter * {
+  padding: 0.8rem;
+  font-size: inherit;
+}
+
+.counter__step {
+  display: flex;
+}
+
 /*
 SPACING SYSTEM (px)
 2 / 4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96 / 128
