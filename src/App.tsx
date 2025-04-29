@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 function DateCounter() {
   const [step, setStep] = useState(1);
-  const count = 0;
+  const [count, setCount] = useState(0);
 
   const date = new Date('june 21 2027');
   date.setDate(date.getDate() + count);
@@ -12,7 +12,7 @@ function DateCounter() {
   }
 
   function increase() {
-    return;
+    setCount(count + step);
   }
 
   function decrease() {
