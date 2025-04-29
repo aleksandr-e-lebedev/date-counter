@@ -1,12 +1,14 @@
+import { useState } from 'react';
+
 function DateCounter() {
-  const step = 1;
+  const [step, setStep] = useState(1);
   const count = 0;
 
   const date = new Date('june 21 2027');
   date.setDate(date.getDate() + count);
 
-  function defineStep() {
-    return;
+  function defineStep(e: React.ChangeEvent<HTMLInputElement>) {
+    setStep(Number(e.target.value));
   }
 
   function increase() {
