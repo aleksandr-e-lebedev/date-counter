@@ -16,7 +16,7 @@ function DateCounter() {
   }
 
   function decrease() {
-    return;
+    setCount(count - step);
   }
 
   function defineCount() {
