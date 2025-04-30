@@ -1,31 +1,63 @@
-import { useState } from 'react';
+import { useReducer } from 'react';
+
+interface State {
+  step: number;
+  count: number;
+}
+
+type CounterAction =
+  | { type: 'defined_step'; payload: State['step'] }
+  | { type: 'increased_count' }
+  | { type: 'decreased_count' }
+  | { type: 'defined_count'; payload: State['count'] }
+  | { type: 'resetted' };
+
+const initialState: State = {
+  step: 1,
+  count: 0,
+};
+
+function stateReducer(state: State, action: CounterAction): State {
+  switch (action.type) {
+    case 'defined_step':
+      return { ...state, step: action.payload };
+    case 'increased_count':
+      return { ...state, count: state.count + state.step };
+    case 'decreased_count':
+      return { ...state, count: state.count - state.step };
+    case 'defined_count':
+      return { ...state, count: action.payload };
+    case 'resetted':
+      return initialState;
+    default:
+      throw new Error('Unknown action');
+  }
+}
 
 function DateCounter() {
-  const [step, setStep] = useState(1);
-  const [count, setCount] = useState(0);
+  const [state, dispatch] = useReducer(stateReducer, initialState);
 
   const date = new Date('june 21 2027');
-  date.setDate(date.getDate() + count);
+  date.setDate(date.getDate() + state.count);
 
   function defineStep(e: React.ChangeEvent<HTMLInputElement>) {
-    setStep(Number(e.target.value));
+    dispatch({ type: 'defined_step', payload: Number(e.target.value) });
   }
 
   function increase() {
-    setCount(count + step);
+    dispatch({ type: 'increased_count' });
   }
 
   function decrease() {
-    setCount(count - step);
+    dispatch({ type: 'decreased_count' });
   }
 
   function defineCount(e: React.ChangeEvent<HTMLInputElement>) {
-    setCount(Number(e.target.value));
+    dispatch({ type: 'defined_count', payload: Number(e.target.value) });
   }
 
   function reset() {
-    setStep(1);
-    setCount(0);
+    dispatch({ type: 'resetted' });
   }
 
   return (
@@ -36,10 +68,10 @@ function DateCounter() {
           type="range"
           min="0"
           max="10"
-          value={step}
+          value={state.step}
           onChange={defineStep}
         />
-        <span className="counter__step-text">{step}</span>
+        <span className="counter__step-text">{state.step}</span>
       </div>
 
       <div className="counter__count">
@@ -52,7 +84,7 @@ function DateCounter() {
         </button>
         <input
           className="counter__count-input"
-          value={count}
+          value={state.count}
           onChange={defineCount}
         />
         <button
